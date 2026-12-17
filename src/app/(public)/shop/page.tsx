@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import BookCard from "@/app/components/ui/BookCard";
+import BookSearch from "@/app/components/BookSearch";
 import {
   Breadcrumb,
   BreadcrumbLink,
   BreadcrumbList,
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
-import { books } from "@/lib/data";
-import { slugify } from "@/lib/utils";
 import BreadcrumbItem from "antd/es/breadcrumb/BreadcrumbItem";
 import { Content } from "antd/es/layout/layout";
 import Link from "next/link";
@@ -45,14 +43,7 @@ export default function Page() {
         <BundlesCarousel />
       </div>
 
-      <div className="container mx-auto px-4 mt-8 mb-4">
-        <div className="grid md:grid-cols-3 gap-4 place-items-center">
-          {books.map((book, index) => {
-            const slug = slugify(book.title);
-            return <BookCard key={index} book={book} slug={slug} />;
-          })}
-        </div>
-      </div>
+      <BookSearch />
     </main>
   );
 }
