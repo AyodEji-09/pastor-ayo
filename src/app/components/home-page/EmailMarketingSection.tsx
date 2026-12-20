@@ -85,6 +85,8 @@ const EmailMarketingSection = () => {
                     <Mail className="absolute left-4 top-1/2 transform -translate-y-1/2 text-muted-foreground w-5 h-5" />
                     <Input
                       type="email"
+                      aria-label="Email address"
+                      autoComplete="email"
                       placeholder="Enter your email address"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}

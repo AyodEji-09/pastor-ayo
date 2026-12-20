@@ -16,6 +16,7 @@ export const metadata: Metadata = pageMetadata({ path: "/home" });
 const Home = () => {
   return (
     <div className="space-y-20 bg-secondary">
+      <h1 className="sr-only">Ayodeji Anifowose</h1>
       <HeroSection />
 
       {/* Banner ad just under the hero */}

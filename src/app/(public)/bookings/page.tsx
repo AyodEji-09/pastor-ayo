@@ -52,10 +52,10 @@ const Bookings = () => {
       <div className="container mx-auto my-16">
         <div className="max-w-2xl mx-auto">
           <div className="mb-2">
-            <h1 className="font-bold text-black">
+            <h2 className="font-bold text-black">
               You can book for a counseling session or an invitation to minister
               in words/songs.
-            </h1>
+            </h2>
             <p className="lead my-2 text-gray-500">
               When completing the booking form please provide as much detail as
               possible. All requests will be responded to as soon as possible.

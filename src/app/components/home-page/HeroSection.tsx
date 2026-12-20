@@ -19,7 +19,7 @@ const HeroSection = () => {
             <div className="absolute inset-0 overflow-hidden bg-accent-foreground/60 z-10"></div>
             <Image
               src={heroOne}
-              alt="Hero"
+              alt=""
               preload
               sizes="100vw"
               className="w-full h-full object-cover object-top"
@@ -43,7 +43,7 @@ const HeroSection = () => {
           <div className="absolute inset-0 overflow-hidden">
             <Image
               src={heroTwo}
-              alt="Hero"
+              alt=""
               sizes="100vw"
               className="w-full h-full object-cover object-top"
             />
