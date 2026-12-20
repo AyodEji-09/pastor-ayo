@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,6 +10,7 @@ import {
   BlogPost as BlogPostType,
 } from "@/sanity/queries/blogs";
 import { mockBlogPosts } from "@/lib/data";
+import { pageMetadata } from "@/lib/site";
 import { PortableTextRenderer } from "@/app/components/ui/PortableTextRenderer";
 import { Badge } from "@/components/ui/badge";
 import { Avatar } from "antd";
@@ -23,6 +26,50 @@ export async function generateStaticParams() {
   }));
 }
 
+// Shared by generateMetadata and the page; cache() avoids fetching twice.
+const loadPost = cache(async (slug: string): Promise<BlogPostType | null> => {
+  try {
+    const fetchedPost = await getPostBySlug(slug);
+    if (fetchedPost) return fetchedPost;
+  } catch (error) {
+    console.error("Error loading post:", error);
+  }
+  return mockBlogPosts.find((p) => p.slug.current === slug) || null;
+});
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPost(slug);
+  if (!post) return {};
+
+  const description = post.excerpt?.replace(/\s+/g, " ").trim().slice(0, 160);
+  const base = pageMetadata({
+    title: post.title,
+    path: `/blogs/${slug}`,
+    description,
+  });
+  const image = post.mainImage
+    ? urlFor(post.mainImage).width(1200).height(630).url()
+    : undefined;
+
+  return {
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: post.publishedAt || post._createdAt,
+      ...(post.author?.name ? { authors: [post.author.name] } : {}),
+      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: post.title }] } : {}),
+    },
+    // Bundled placeholder posts (ids "mock-...") must not be indexed.
+    ...(post._id.startsWith("mock-") ? { robots: { index: false, follow: true } } : {}),
+  };
+}
+
 // This is the page component, now a Server Component
 export default async function BlogPost({
   params,
@@ -31,19 +78,7 @@ export default async function BlogPost({
 }) {
   const { slug } = await params;
 
-  let post: BlogPostType | null = null;
-  try {
-    const fetchedPost = await getPostBySlug(slug);
-    if (!fetchedPost) {
-      const mockPost = mockBlogPosts.find((p) => p.slug.current === slug);
-      post = mockPost || null;
-    } else {
-      post = fetchedPost;
-    }
-  } catch (error) {
-    console.error("Error loading post:", error);
-    // You might want to handle this error more gracefully
-  }
+  const post = await loadPost(slug);
 
   // If no post is found, render the 404 page
   if (!post) {

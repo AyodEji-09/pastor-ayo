@@ -1,35 +1,24 @@
-"use client";
+import type { Metadata } from "next";
 import UtilityBanner from "@/app/components/layout/UtilityBanner";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 import { BlogCard } from "@/app/components/ui/BlogCard";
 import { mockBlogPosts } from "@/lib/data";
-import { BlogPost, getAllPosts } from "@/sanity/queries/blogs";
-import { Loader2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { pageMetadata } from "@/lib/site";
+import { getAllPosts } from "@/sanity/queries/blogs";
 // import { blogs } from "@/lib/data";
 
-const Blogs = () => {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+export const metadata: Metadata = pageMetadata({ title: "Blog", path: "/blogs" });
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const fetchedPosts = await getAllPosts();
-        // Use mock data if no posts from Sanity
-        setPosts(fetchedPosts.length > 0 ? fetchedPosts : mockBlogPosts);
-      } catch (error) {
-        console.error("Error loading posts:", error);
-        // Fallback to mock data on error
-        setPosts(mockBlogPosts);
-      } finally {
-        setLoading(false);
-      }
-    };
+// Rendered on the server so search engines see the posts, refreshed every
+// 5 minutes so new Sanity posts show up without a redeploy.
+export const revalidate = 300;
 
-    fetchPosts();
-  }, []);
+const Blogs = async () => {
+  // getAllPosts returns [] on error; use the bundled posts in that case.
+  const fetchedPosts = await getAllPosts();
+  const posts = fetchedPosts.length > 0 ? fetchedPosts : mockBlogPosts;
+
   return (
     <div className="space-y-4 mb-20">
       <UtilityBanner page="Blogs" />
@@ -57,11 +46,7 @@ const Blogs = () => {
         {/* Blog Posts Grid */}
         <section className="py-16 px-4">
           <div className="max-w-7xl mx-auto">
-            {loading ? (
-              <div className="flex items-center justify-center py-20">
-                <Loader2 className="w-8 h-8 animate-spin text-primary" />
-              </div>
-            ) : posts.length === 0 ? (
+            {posts.length === 0 ? (
               <div className="text-center py-20">
                 <p className="text-xl text-muted-foreground mb-4">
                   No blog posts found.

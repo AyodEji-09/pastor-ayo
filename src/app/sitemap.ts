@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
-import { books, mockBlogPosts } from "@/lib/data";
+import { books } from "@/lib/data";
 import { listSaleBundles } from "@/lib/saleBooks";
 import { getAllPosts } from "@/sanity/queries/blogs";
 import { slugify } from "@/lib/utils";
@@ -33,9 +33,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (slug) => ({ url: absoluteUrl(`/checkout/${encodeURIComponent(slug)}`) }),
   );
 
-  // Same source the blog pages use: Sanity, falling back to the bundled posts.
-  const fetched = await getAllPosts();
-  const posts = fetched.length > 0 ? fetched : mockBlogPosts;
+  // Real posts from Sanity only; the bundled placeholder posts are never listed.
+  const posts = await getAllPosts();
   const postPages: MetadataRoute.Sitemap = posts
     .filter((p) => p.slug?.current)
     .map((p) => ({
