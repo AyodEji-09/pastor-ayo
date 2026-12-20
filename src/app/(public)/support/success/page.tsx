@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import SupportSuccessContent from "./SupportSuccessContent";
+
+// Post-payment confirmation: keep out of search results.
+export const metadata: Metadata = {
+  title: "Thank You",
+  robots: { index: false, follow: false },
+};
 
 const SupportSuccessPage = () => {
   return (

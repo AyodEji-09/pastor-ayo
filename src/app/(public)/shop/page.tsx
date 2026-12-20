@@ -10,10 +10,9 @@ import BreadcrumbItem from "antd/es/breadcrumb/BreadcrumbItem";
 import { Content } from "antd/es/layout/layout";
 import Link from "next/link";
 import BundlesCarousel from "@/app/components/BundlesCarousel";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Shop",
-};
+export const metadata: Metadata = pageMetadata({ title: "Shop", path: "/shop" });
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";

@@ -1,11 +1,12 @@
 import UtilityBanner from "@/app/components/layout/UtilityBanner";
 import MusicComponent from "@/app/components/MusicComponent";
-import { title } from "@/lib/metaData";
+import { pageMetadata } from "@/lib/site";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-  title: title("Music Ministry"),
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Music Ministry",
+  path: "/ministry/music",
+});
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
 

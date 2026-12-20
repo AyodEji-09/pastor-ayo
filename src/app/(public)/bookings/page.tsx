@@ -1,5 +1,6 @@
 import BookingComponent from "@/app/components/ui/BookingComponent";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,9 +14,7 @@ import aboutImage from "@/assets/images/aboutpage.jpg";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-export const metadata: Metadata = {
-  title: "Booking",
-};
+export const metadata: Metadata = pageMetadata({ title: "Booking", path: "/bookings" });
 
 const Bookings = () => {
   return (

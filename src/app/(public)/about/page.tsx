@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import aboutImage from "@/assets/images/aboutpage.jpg";
 import Image from "next/image";
 import { FaPodcast } from "react-icons/fa";
@@ -11,6 +13,8 @@ import {
 } from "@/components/ui/breadcrumb";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
+
+export const metadata: Metadata = pageMetadata({ title: "About", path: "/about" });
 
 const About = () => {
   return (

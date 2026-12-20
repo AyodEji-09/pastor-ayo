@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import AboutSection from "@/app/components/home-page/AboutSection";
 import BlogSection from "@/app/components/home-page/BlogSection";
 import BookingsSection from "@/app/components/home-page/BookingsSection";
@@ -8,6 +10,8 @@ import MusicSection from "@/app/components/home-page/MusicSection";
 import VideosSection from "@/app/components/home-page/VideosSection";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
+
+export const metadata: Metadata = pageMetadata({ path: "/home" });
 
 const Home = () => {
   return (

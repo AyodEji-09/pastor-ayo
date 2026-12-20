@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { icons, description, title } from "@/lib/metaData";
+import { SITE_NAME, SITE_URL, baseOpenGraph } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,9 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: SITE_URL,
   icons,
-  title: title("Ayodeji Anifowose"),
+  title: {
+    default: title(SITE_NAME),
+    // Same "Page | Ayodeji Anifowose" format the title() helper produces.
+    template: `%s | ${SITE_NAME}`,
+  },
   description,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME }],
+  openGraph: baseOpenGraph,
+  twitter: {
+    card: "summary_large_image",
+    site: "@GFatherGHusband",
+  },
 };
 
 export default function RootLayout({
