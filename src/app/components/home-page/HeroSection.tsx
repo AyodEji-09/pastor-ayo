@@ -20,6 +20,8 @@ const HeroSection = () => {
             <Image
               src={heroOne}
               alt="Hero"
+              preload
+              sizes="100vw"
               className="w-full h-full object-cover object-top"
             />
           </div>
@@ -42,6 +44,7 @@ const HeroSection = () => {
             <Image
               src={heroTwo}
               alt="Hero"
+              sizes="100vw"
               className="w-full h-full object-cover object-top"
             />
           </div>

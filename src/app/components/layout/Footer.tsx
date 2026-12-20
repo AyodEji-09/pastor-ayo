@@ -13,7 +13,7 @@ const Footer = () => {
     <footer className="relative p-8">
       <div className="absolute inset-0 bg-black/90 z-10"></div>
       <div className="absolute inset-0">
-        <Image src={bg} alt="" fill className="object-cover" />
+        <Image src={bg} alt="" fill sizes="100vw" className="object-cover" />
       </div>
       <div className="relative z-20">
         <div className="container mx-auto">

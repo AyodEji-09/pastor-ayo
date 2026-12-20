@@ -89,7 +89,7 @@ export default async function BlogPost({
               alt={post.title}
               className="object-cover rounded-2xl shadow-2xl"
               fill
-              priority
+              preload
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
             />
           </div>

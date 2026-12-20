@@ -10,7 +10,7 @@ const VideosSection = () => {
   return (
     <section className="py-12 flex justify-center items-center relative overflow-hidden">
       <div className="absolute inset-0 overflow-hidden">
-        <Image src={bg} alt="" className="w-full h-full object-cover" />
+        <Image src={bg} alt="" sizes="100vw" className="w-full h-full object-cover" />
       </div>
       <div className="space-y-2 relative z-10">
         <HeaderStyleComponent variant="dark" title="Videos" />

@@ -21,6 +21,8 @@ const About = () => {
           <Image
             src={aboutImage}
             alt=""
+            preload
+            sizes="100vw"
             className="w-full h-full object-cover object-top"
           />
         </div>
@@ -57,6 +59,7 @@ const About = () => {
                 className="img-thumbnail rounded"
                 src={aboutImage}
                 alt="Ayodeji Anifowose"
+                sizes="(min-width: 768px) 50vw, 100vw"
               />
             </div>
           </div>

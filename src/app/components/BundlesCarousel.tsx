@@ -5,6 +5,7 @@ import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Fade from "embla-carousel-fade";
 import Link from "next/link";
+import { getImageProps } from "next/image";
 import { Button } from "@/components/ui/button";
 
 import { SaleBundle, listSaleBundles } from "@/lib/saleBooks";
@@ -13,8 +14,26 @@ function imagePath(image: string) {
   return /^(https?:\/\/|\/)/.test(image) ? image : `/book-covers/${image}`;
 }
 
-function PromoSlide({ bundle }: { bundle: SaleBundle }) {
+// The promo box is at most ~40% of the container on desktop and full width on
+// mobile; these sizes let the optimizer serve a resized copy, not the original.
+const PROMO_IMAGE_SIZES = "(min-width: 768px) 40vw, 100vw";
+
+function optimizedProps(src: string, alt: string) {
+  return getImageProps({
+    src,
+    alt,
+    width: 1080,
+    height: 1350,
+    sizes: PROMO_IMAGE_SIZES,
+  }).props;
+}
+
+function PromoSlide({ bundle, eager }: { bundle: SaleBundle; eager: boolean }) {
   const image = bundle.image ?? bundle.image_url;
+  const { style: imgStyle, ...imgProps } = optimizedProps(
+    imagePath(image ?? ""),
+    bundle.title,
+  );
   const priceNgn = bundle.onSale
     ? bundle.sale_price_ngn ?? bundle.price_ngn
     : bundle.price_ngn;
@@ -27,22 +46,28 @@ function PromoSlide({ bundle }: { bundle: SaleBundle }) {
       <div className="flex items-center justify-center border-b border-border bg-card p-4 sm:p-5 md:border-r md:border-b-0 md:p-6">
       <picture className="block h-44 w-full sm:h-56 md:h-80">
         {bundle.bannerMobileImage && (
-          <source media="(max-width: 639px)" srcSet={imagePath(bundle.bannerMobileImage)} />
+          <source
+            media="(max-width: 639px)"
+            sizes={PROMO_IMAGE_SIZES}
+            srcSet={optimizedProps(imagePath(bundle.bannerMobileImage), bundle.title).srcSet}
+          />
         )}
         {bundle.bannerDesktopImage && (
-          <source media="(min-width: 640px)" srcSet={imagePath(bundle.bannerDesktopImage)} />
+          <source
+            media="(min-width: 640px)"
+            sizes={PROMO_IMAGE_SIZES}
+            srcSet={optimizedProps(imagePath(bundle.bannerDesktopImage), bundle.title).srcSet}
+          />
         )}
-        {/* Native img is required for picture's art-directed sources. */}
+        {/* Native img is required for picture's art-directed sources;
+            getImageProps still routes every source through the image optimizer. */}
 
         <img
-          src={imagePath(image ?? "")}
-          alt={bundle.title}
-          width={1080}
-          height={1350}
-          loading="eager"
+          {...imgProps}
+          loading={eager ? "eager" : "lazy"}
           decoding="async"
           className="block h-full w-full object-contain"
-          style={{ objectPosition: bundle.bannerPosition ?? "center" }}
+          style={{ ...imgStyle, objectPosition: bundle.bannerPosition ?? "center" }}
         />
       </picture>
       </div>
@@ -113,7 +138,7 @@ function RotatingPromos({ bundles }: { bundles: SaleBundle[] }) {
               aria-label={`${index + 1} of ${bundles.length}`}
               inert={index !== selected}
             >
-              <PromoSlide bundle={bundle} />
+              <PromoSlide bundle={bundle} eager={index === 0} />
             </div>
           ))}
         </div>
@@ -153,7 +178,7 @@ export default function BundlesCarousel() {
       aria-roledescription={bundles.length > 1 ? "carousel" : undefined}
     >
       {bundles.length === 1
-        ? <PromoSlide bundle={bundles[0]} />
+        ? <PromoSlide bundle={bundles[0]} eager />
         : <RotatingPromos bundles={bundles} />}
     </section>
   );
