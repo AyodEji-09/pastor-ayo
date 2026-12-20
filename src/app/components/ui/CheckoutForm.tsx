@@ -101,34 +101,26 @@ export const CheckoutForm = ({
   };
 
   async function handleBuy(formData: FormData): Promise<void> {
-    console.log("buy book");
-    try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          bookSlug,
-          data: formData,
-        }),
-      });
+    const res = await fetch("/api/checkout", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        bookSlug,
+        data: formData,
+      }),
+    });
 
-      if (!res.ok) {
-        const payload = await res.json().catch(() => ({ message: "Unable to create checkout session" }));
-        throw new Error(payload?.message || "Unable to create checkout session");
-      }
-
-      const data: { url: string } = await res.json();
-      console.log({ data });
-
-      if (!data?.url) {
-        throw new Error("Checkout URL not returned");
-      }
-
-      window.location.href = data.url; // redirect to Stripe Checkout
-    } catch (error) {
-      console.log(error);
-      throw error;
+    if (!res.ok) {
+      const payload = await res.json().catch(() => ({ message: "Unable to create checkout session" }));
+      throw new Error(payload?.message || "Unable to create checkout session");
     }
+
+    const data: { url: string } = await res.json();
+    if (!data?.url) {
+      throw new Error("Checkout URL not returned");
+    }
+
+    window.location.href = data.url; // redirect to Stripe Checkout
   }
 
   const handleSubmit = async (
@@ -136,12 +128,10 @@ export const CheckoutForm = ({
   ): Promise<void> => {
     e.preventDefault();
     setIsProcessing(true);
-    console.log({ formData });
-
     try {
       await handleBuy(formData);
     } catch (error) {
-      console.log({ error });
+      console.error("Checkout failed:", error);
 
       toast({
         title: "Payment Failed",

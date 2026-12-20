@@ -252,7 +252,7 @@ const About = () => {
                 title="Mail"
                 className="rounded-full shadow order"
                 target="_blank"
-                href="mailto:ayollc.company@gmail.com;"
+                href="mailto:ayollc.company@gmail.com"
               >
                 {""}
                 <i>
@@ -308,8 +308,7 @@ const About = () => {
                 title="Spotify"
                 className="rounded-full shadow order"
                 target="_blank"
-                href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography
-                     "
+                href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography"
               >
                 <i>
                   <svg

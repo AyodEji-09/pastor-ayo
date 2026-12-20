@@ -67,7 +67,6 @@ const Checkout = async ({ params }: PageProps<"/checkout/[book]">) => {
       language: "Mixed",
     } as BookType;
   } else {
-    console.log("Legacy book not found");
     // Fallback: try to find a legacy single book entry in src/lib/data.ts
     const legacy = books.find(
       (b) => slugify(b.title) === String(book).trim().toLowerCase(),
