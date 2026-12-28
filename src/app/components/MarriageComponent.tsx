@@ -59,7 +59,7 @@ const MusicComponent = () => {
                   title="Youtube"
                   className=" p-2 rounded-full border-2 text-sm"
                   target="_blank"
-                  href="https://www.youtube.com/@AyodejiAnifowoseMusic"
+                  href="https://youtube.com/@GreatFatherGreatHusband"
                 >
                   <i>
                     <svg
