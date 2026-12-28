@@ -1,31 +1,9 @@
-import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
 import { cookies } from "next/headers";
 import { CheckoutWrapper } from "../../../components/ui/CheckoutWrapper";
 import { notFound } from "next/navigation";
 import { BookType, books } from "@/lib/data";
 import { getBundleBySlug, SaleBundle } from "@/lib/saleBooks";
 import { slugify } from "@/lib/utils";
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/checkout/[book]">): Promise<Metadata> {
-  const { book } = await params;
-  const key = String(book).trim().toLowerCase();
-  const product =
-    getBundleBySlug(key) ?? books.find((b) => slugify(b.title) === key);
-  if (!product) return {};
-
-  const description = product.description
-    ? product.description.replace(/\s+/g, " ").trim().slice(0, 160)
-    : undefined;
-
-  return pageMetadata({
-    title: product.title,
-    path: `/checkout/${encodeURIComponent(key)}`,
-    description,
-  });
-}
 
 const Checkout = async ({ params }: PageProps<"/checkout/[book]">) => {
   // const router = useRouter();
@@ -67,6 +45,7 @@ const Checkout = async ({ params }: PageProps<"/checkout/[book]">) => {
       language: "Mixed",
     } as BookType;
   } else {
+    console.log("Legacy book not found");
     // Fallback: try to find a legacy single book entry in src/lib/data.ts
     const legacy = books.find(
       (b) => slugify(b.title) === String(book).trim().toLowerCase(),
