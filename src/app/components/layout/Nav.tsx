@@ -4,6 +4,7 @@ import {
   Drawer,
   DrawerContent,
   DrawerHeader,
+  DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import Image from "next/image";
@@ -48,28 +49,33 @@ const Nav = () => {
   ];
   return (
     <header className="bg-secondary">
-      <Menubar className="container mx-auto px-4 flex justify-between items-center font-regular py-2">
+      <div className="container mx-auto px-4 flex justify-between items-center font-regular py-2">
         <div className="logo">
           <Link href={"/"}>
-            <Image src={logo} alt="" className="w-40" />
+            <Image src={logo} alt="Ayodeji Anifowose - Home" className="w-40" />
           </Link>
         </div>
         <div className="flex gap-4 items-center">
-          <div className="menu md:flex items-center gap-8 hidden">
+          <nav
+            aria-label="Main"
+            className="menu md:flex items-center gap-8 hidden"
+          >
             {routes.map((route) =>
               route.subRoutes ? (
-                <MenubarMenu key={route.id}>
+                <Menubar key={route.id} className="flex">
+                <MenubarMenu>
                   <MenubarTrigger className="flex items-center gap">
                     {route.name} <ChevronDown size={12} />
                   </MenubarTrigger>
                   <MenubarContent>
                     {route.subRoutes.map((subRoute) => (
-                      <Link key={subRoute.id} href={subRoute.path}>
-                        <MenubarItem>{subRoute.name}</MenubarItem>
-                      </Link>
+                      <MenubarItem key={subRoute.id} asChild>
+                        <Link href={subRoute.path}>{subRoute.name}</Link>
+                      </MenubarItem>
                     ))}
                   </MenubarContent>
                 </MenubarMenu>
+                </Menubar>
               ) : (
                 <Link
                   key={route.id}
@@ -84,23 +90,24 @@ const Nav = () => {
                 </Link>
               ),
             )}
-          </div>
+          </nav>
           <div className={`action block md:hidden`}>
             <Drawer direction="left">
-              <DrawerTrigger className="cursor-pointer">
+              <DrawerTrigger className="cursor-pointer" aria-label="Open menu">
                 <GrMenu />
               </DrawerTrigger>
               <DrawerContent>
                 <DrawerHeader>
+                  <DrawerTitle className="sr-only">Menu</DrawerTitle>
                   <div className="logo">
                     <DrawerClose asChild>
                       <Link href={"/"}>
-                        <Image src={logo} alt="" className="-20" />
+                        <Image src={logo} alt="Ayodeji Anifowose - Home" className="-20" />
                       </Link>
                     </DrawerClose>
                   </div>
                 </DrawerHeader>
-                <div className="menu flex flex-col p-4 gap-4">
+                <nav aria-label="Main" className="menu flex flex-col p-4 gap-4">
                   {routes.map((route) =>
                     route.subRoutes ? (
                       <Accordion
@@ -146,12 +153,12 @@ const Nav = () => {
                       </DrawerClose>
                     ),
                   )}
-                </div>
+                </nav>
               </DrawerContent>
             </Drawer>
           </div>
         </div>
-      </Menubar>
+      </div>
     </header>
   );
 };

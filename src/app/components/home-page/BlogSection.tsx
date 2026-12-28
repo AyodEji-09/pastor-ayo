@@ -1,32 +1,13 @@
-"use client";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HeaderStyleComponent } from "./HeroSection";
 import { FaArrowRight } from "react-icons/fa";
-import { useRouter } from "next/navigation";
 import { BlogCard } from "../ui/BlogCard";
-import { mockBlogPosts } from "@/lib/data";
-import { useEffect, useState } from "react";
-import { BlogPost, getAllPosts } from "@/sanity/queries/blogs";
+import { getAllPosts } from "@/sanity/queries/blogs";
 
-const BlogSection = () => {
-  const router = useRouter();
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+const BlogSection = async () => {
+  const posts = await getAllPosts();
 
-  useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const fetchedPosts = await getAllPosts();
-        // Use mock data if no posts from Sanity
-        setPosts(fetchedPosts.length > 0 ? fetchedPosts : mockBlogPosts);
-      } catch (error) {
-        console.error("Error loading posts:", error);
-        // Fallback to mock data on error
-        setPosts(mockBlogPosts);
-      }
-    };
-
-    fetchPosts();
-  }, []);
   return (
     <section className="py-12 flex justify-center items-center">
       <div className="space-y-2 relative z-10">
@@ -40,8 +21,10 @@ const BlogSection = () => {
           </div>
         </div>
         <div className="mt-8 flex justify-center">
-          <Button onClick={() => router.push("/blogs")}>
-            See All Blogs <FaArrowRight />
+          <Button asChild>
+            <Link href="/blogs">
+              See All Blogs <FaArrowRight />
+            </Link>
           </Button>
         </div>
       </div>

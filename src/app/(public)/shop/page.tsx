@@ -7,13 +7,16 @@ import {
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb";
 import BreadcrumbItem from "antd/es/breadcrumb/BreadcrumbItem";
-import { Content } from "antd/es/layout/layout";
 import Link from "next/link";
 import BundlesCarousel from "@/app/components/BundlesCarousel";
+import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Shop",
-};
+  path: "/shop",
+  description:
+    "Books by Ayodeji Anifowose on marriage, fatherhood, parenting and Christian living, plus devotionals and stories for children.",
+});
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
@@ -24,7 +27,8 @@ export default function Page() {
 
   return (
     <main>
-      <Content className="container mx-auto px-4 py-4">
+      <h1 className="sr-only">Bookshop</h1>
+      <div className="container mx-auto px-4 py-4">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -37,7 +41,7 @@ export default function Page() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-      </Content>
+      </div>
 
       <div className="container mx-auto px-4">
         <BundlesCarousel />

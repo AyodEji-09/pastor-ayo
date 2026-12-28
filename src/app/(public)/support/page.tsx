@@ -9,11 +9,10 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 
-export const metadata: Metadata = {
-  title: "Support",
-};
+export const metadata: Metadata = pageMetadata({ title: "Support", path: "/support" });
 
 const SupportPage = () => {
   return (
@@ -24,6 +23,8 @@ const SupportPage = () => {
           <Image
             src={aboutImage}
             alt=""
+            preload
+            sizes="100vw"
             className="w-full h-full object-cover object-top"
           />
         </div>

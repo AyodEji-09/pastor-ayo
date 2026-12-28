@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import AboutSection from "@/app/components/home-page/AboutSection";
 import BlogSection from "@/app/components/home-page/BlogSection";
 import BookingsSection from "@/app/components/home-page/BookingsSection";
@@ -9,9 +11,19 @@ import VideosSection from "@/app/components/home-page/VideosSection";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
+export const metadata: Metadata = pageMetadata({
+  path: "/home",
+  description:
+    "Ayodeji Anifowose is an author, content creator, marriage and life coach, songwriter and Lead Pastor at RCCG, Arise Church, Riverside, California.",
+});
+
+// Latest blog posts are fetched on the server; refresh every 5 minutes.
+export const revalidate = 300;
+
 const Home = () => {
   return (
     <div className="space-y-20 bg-secondary">
+      <h1 className="sr-only">Ayodeji Anifowose</h1>
       <HeroSection />
 
       {/* Banner ad just under the hero */}

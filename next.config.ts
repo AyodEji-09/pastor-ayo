@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The homepage lives at /home; tell search engines the move is permanent
+  // (308) instead of the temporary redirect from app/page.tsx.
+  async redirects() {
+    return [{ source: "/", destination: "/home", permanent: true }];
+  },
   images: {
     remotePatterns: [
       {

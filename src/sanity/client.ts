@@ -11,6 +11,6 @@ export const sanityClient = createClient({
 // Helper to generate image URLs from Sanity image references
 const builder = imageUrlBuilder(sanityClient);
 
-export function urlFor(source: string) {
+export function urlFor(source: Parameters<typeof builder.image>[0]) {
   return builder.image(source);
 }

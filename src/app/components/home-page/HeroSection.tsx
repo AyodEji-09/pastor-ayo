@@ -1,4 +1,5 @@
-import { Carousel } from "antd";
+// Direct import: from a server component, "antd" would ship the whole library.
+import Carousel from "antd/es/carousel";
 import Image from "next/image";
 import heroOne from "../../../assets/images/marriage2.jpg";
 import heroTwo from "../../../assets/images/music.jpg";
@@ -19,7 +20,9 @@ const HeroSection = () => {
             <div className="absolute inset-0 overflow-hidden bg-accent-foreground/60 z-10"></div>
             <Image
               src={heroOne}
-              alt="Hero"
+              alt=""
+              preload
+              sizes="100vw"
               className="w-full h-full object-cover object-top"
             />
           </div>
@@ -41,7 +44,8 @@ const HeroSection = () => {
           <div className="absolute inset-0 overflow-hidden">
             <Image
               src={heroTwo}
-              alt="Hero"
+              alt=""
+              sizes="100vw"
               className="w-full h-full object-cover object-top"
             />
           </div>

@@ -25,7 +25,6 @@ function headerCountry(request: NextRequest) {
 export function proxy(request: NextRequest): NextResponse {
   const country = request.geo?.country ?? headerCountry(request) ?? "US";
 
-  console.log({ country, geo: request.geo });
   const response = NextResponse.next();
   response.cookies.set("country", country, { path: "/" });
   return response;

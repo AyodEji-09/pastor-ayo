@@ -67,6 +67,8 @@ const Events = () => {
           <Image
             src={aboutImage}
             alt=""
+            preload
+            sizes="100vw"
             className="w-full h-full object-cover object-top"
           />
         </div>

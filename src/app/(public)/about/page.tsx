@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import aboutImage from "@/assets/images/aboutpage.jpg";
 import Image from "next/image";
 import { FaPodcast } from "react-icons/fa";
@@ -12,6 +14,13 @@ import {
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  path: "/about",
+  description:
+    "Meet Ayodeji Anifowose: author, certified life and marriage coach, media professional and creator of the Great Father, Great Husband platform.",
+});
+
 const About = () => {
   return (
     <div>
@@ -21,6 +30,8 @@ const About = () => {
           <Image
             src={aboutImage}
             alt=""
+            preload
+            sizes="100vw"
             className="w-full h-full object-cover object-top"
           />
         </div>
@@ -57,6 +68,7 @@ const About = () => {
                 className="img-thumbnail rounded"
                 src={aboutImage}
                 alt="Ayodeji Anifowose"
+                sizes="(min-width: 768px) 50vw, 100vw"
               />
             </div>
           </div>
@@ -245,7 +257,7 @@ const About = () => {
                 title="Mail"
                 className="rounded-full shadow order"
                 target="_blank"
-                href="mailto:ayollc.company@gmail.com;"
+                href="mailto:ayollc.company@gmail.com"
               >
                 {""}
                 <i>
@@ -301,8 +313,7 @@ const About = () => {
                 title="Spotify"
                 className="rounded-full shadow order"
                 target="_blank"
-                href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography
-                     "
+                href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography"
               >
                 <i>
                   <svg

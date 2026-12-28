@@ -1,5 +1,6 @@
 import BookingComponent from "@/app/components/ui/BookingComponent";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,9 +14,12 @@ import aboutImage from "@/assets/images/aboutpage.jpg";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Booking",
-};
+  path: "/bookings",
+  description:
+    "Book a counseling session with Pastor Ayodeji Anifowose, or invite him to minister in words or songs at your event.",
+});
 
 const Bookings = () => {
   return (
@@ -26,6 +30,8 @@ const Bookings = () => {
           <Image
             src={aboutImage}
             alt=""
+            preload
+            sizes="100vw"
             className="w-full h-full object-cover object-top"
           />
         </div>
@@ -51,10 +57,10 @@ const Bookings = () => {
       <div className="container mx-auto my-16">
         <div className="max-w-2xl mx-auto">
           <div className="mb-2">
-            <h1 className="font-bold text-black">
+            <h2 className="font-bold text-black">
               You can book for a counseling session or an invitation to minister
               in words/songs.
-            </h1>
+            </h2>
             <p className="lead my-2 text-gray-500">
               When completing the booking form please provide as much detail as
               possible. All requests will be responded to as soon as possible.

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { cache } from "react";
 import { ArrowLeft, Calendar } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,20 +9,57 @@ import {
   getPostBySlug,
   BlogPost as BlogPostType,
 } from "@/sanity/queries/blogs";
-import { mockBlogPosts } from "@/lib/data";
+import { pageMetadata } from "@/lib/site";
 import { PortableTextRenderer } from "@/app/components/ui/PortableTextRenderer";
 import { Badge } from "@/components/ui/badge";
-import { Avatar } from "antd";
+// Direct import: from a server component, "antd" would ship the whole library.
+import Avatar from "antd/es/avatar";
 import { UserOutlined } from "@ant-design/icons";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-// This function generates static pages at build time
+// Refresh every 5 minutes so edits in Sanity show up without a redeploy.
+export const revalidate = 300;
+
+// Posts are rendered on first visit, then cached.
 export async function generateStaticParams() {
-  // In a real app, you would fetch all post slugs from your CMS
-  return mockBlogPosts.map((post) => ({
-    slug: post.slug.current,
-  }));
+  return [];
+}
+
+// Shared by generateMetadata and the page; cache() avoids fetching twice.
+const loadPost = cache(
+  (slug: string): Promise<BlogPostType | null> => getPostBySlug(slug),
+);
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = await loadPost(slug);
+  if (!post) return {};
+
+  const description = post.excerpt?.replace(/\s+/g, " ").trim().slice(0, 160);
+  const base = pageMetadata({
+    title: post.title,
+    path: `/blogs/${slug}`,
+    description,
+  });
+  const image = post.mainImage
+    ? urlFor(post.mainImage).width(1200).height(630).url()
+    : undefined;
+
+  return {
+    ...base,
+    openGraph: {
+      ...base.openGraph,
+      type: "article",
+      publishedTime: post.publishedAt || post._createdAt,
+      ...(post.author?.name ? { authors: [post.author.name] } : {}),
+      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: post.title }] } : {}),
+    },
+  };
 }
 
 // This is the page component, now a Server Component
@@ -31,19 +70,7 @@ export default async function BlogPost({
 }) {
   const { slug } = await params;
 
-  let post: BlogPostType | null = null;
-  try {
-    const fetchedPost = await getPostBySlug(slug);
-    if (!fetchedPost) {
-      const mockPost = mockBlogPosts.find((p) => p.slug.current === slug);
-      post = mockPost || null;
-    } else {
-      post = fetchedPost;
-    }
-  } catch (error) {
-    console.error("Error loading post:", error);
-    // You might want to handle this error more gracefully
-  }
+  const post = await loadPost(slug);
 
   // If no post is found, render the 404 page
   if (!post) {
@@ -89,7 +116,7 @@ export default async function BlogPost({
               alt={post.title}
               className="object-cover rounded-2xl shadow-2xl"
               fill
-              priority
+              preload
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
             />
           </div>
@@ -123,7 +150,7 @@ export default async function BlogPost({
             <div className="flex items-center gap-2">
               {post.author.image ? (
                 <Image
-                  src={post.author.image.asset.url}
+                  src={urlFor(post.author.image).width(80).height(80).url()}
                   alt={post.author.name}
                   className="w-8 h-8 rounded-full"
                   width={40}

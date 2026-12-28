@@ -79,8 +79,7 @@ const MusicComponent = () => {
                   title="Spotify"
                   className=" p-2 rounded-full border-2 text-sm"
                   target="_blank"
-                  href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography
-                "
+                  href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography"
                 >
                   <i>
                     <svg

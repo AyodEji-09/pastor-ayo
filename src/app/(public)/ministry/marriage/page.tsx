@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import UtilityBanner from "@/app/components/layout/UtilityBanner";
 import MarriageComponent from "@/app/components/MarriageComponent";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Marriage Ministry",
+  path: "/ministry/marriage",
+  description:
+    "Great Father, Great Husband: marriage, fatherhood and family videos and teaching from Pastor Ayodeji Anifowose.",
+});
 
 const Ministry = () => {
   return (

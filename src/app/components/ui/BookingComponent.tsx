@@ -244,7 +244,7 @@ const TabComponent = ({ bookingType }: { bookingType: string }) => {
     // }
   };
   return (
-    <main className="my-2 bg-white rounded shadow-sm p-4 text-sm text-gray-500">
+    <div className="my-2 bg-white rounded shadow-sm p-4 text-sm text-gray-500">
       <p className="text-red-500 text-xs">* fields are mandatory</p>
       <form className="space-y-8 mt-4" onSubmit={handleSubmit}>
         <div className="grid grid-cols-2 gap-4">
@@ -821,6 +821,6 @@ const TabComponent = ({ bookingType }: { bookingType: string }) => {
           </Button>
         </div>
       </form>
-    </main>
+    </div>
   );
 };
