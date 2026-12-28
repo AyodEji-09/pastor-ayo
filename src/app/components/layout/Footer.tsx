@@ -61,8 +61,18 @@ const Footer = () => {
                   </li>
                   <li>
                     <div className="flex items-center gap-4">
-                      <Image src={youtube} alt="" className="h-4 w-auto" />
-                      <Image src={spotify} alt="" className="h-4 w-auto" />
+                      <SocialLink
+                        href="https://www.youtube.com/@AyodejiAnifowoseMusic"
+                        label="Ayodeji Anifowose Music on YouTube"
+                      >
+                        <Image src={youtube} alt="" className="h-4 w-auto" />
+                      </SocialLink>
+                      <SocialLink
+                        href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography"
+                        label="Ayodeji Anifowose on Spotify"
+                      >
+                        <Image src={spotify} alt="" className="h-4 w-auto" />
+                      </SocialLink>
                     </div>
                   </li>
                 </ul>
@@ -73,10 +83,30 @@ const Footer = () => {
                   </li>
                   <li>
                     <div className="flex items-center gap-4">
-                      <FaXTwitter className="h-4 w-auto" />
-                      <Image src={youtube} alt="" className="h-4 w-auto" />
-                      <FaFacebook className="h-4 w-auto text-blue-800" />
-                      <IoLogoInstagram className="h-4 w-auto" />
+                      <SocialLink
+                        href="https://twitter.com/GFatherGHusband"
+                        label="Great Father Great Husband on X"
+                      >
+                        <FaXTwitter className="h-4 w-auto" />
+                      </SocialLink>
+                      <SocialLink
+                        href="https://youtube.com/@GreatFatherGreatHusband"
+                        label="Great Father Great Husband on YouTube"
+                      >
+                        <Image src={youtube} alt="" className="h-4 w-auto" />
+                      </SocialLink>
+                      <SocialLink
+                        href="https://www.facebook.com/greatfathergreathusband"
+                        label="Great Father Great Husband on Facebook"
+                      >
+                        <FaFacebook className="h-4 w-auto text-blue-800" />
+                      </SocialLink>
+                      <SocialLink
+                        href="https://instagram.com/gfather_ghusband"
+                        label="Great Father Great Husband on Instagram"
+                      >
+                        <IoLogoInstagram className="h-4 w-auto" />
+                      </SocialLink>
                     </div>
                   </li>
                 </ul>
@@ -104,4 +134,18 @@ const LinkItem = ({ href, text }: { href: string; text: string }) => (
       {text}
     </Link>
   </li>
+);
+
+const SocialLink = ({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) => (
+  <a href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
+    {children}
+  </a>
 );
