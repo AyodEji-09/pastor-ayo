@@ -5,21 +5,21 @@ import shareImage from "@/assets/images/marriage2.jpg";
  * Public origin of the live site, used for canonical URLs, Open Graph
  * images, the sitemap and robots.txt.
  *
- * Set NEXT_PUBLIC_SITE_URL on the host (e.g. https://example.com). The
- * existing BASE_URL / NEXT_PUBLIC_BASE_URL_LIVE variables are used as
- * fallbacks so nothing breaks if it is not set yet.
+ * NEXT_PUBLIC_SITE_URL wins if set. Otherwise Vercel supplies the project's
+ * production domain (the custom domain when there is one), so live pages
+ * never advertise localhost. BASE_URL is the checkout's existing setting.
  */
 function resolveSiteUrl(): URL {
-  const raw =
-    process.env.NEXT_PUBLIC_SITE_URL ||
-    process.env.NEXT_PUBLIC_BASE_URL_LIVE ||
-    process.env.BASE_URL ||
-    "http://localhost:3000";
-  try {
-    return new URL(raw);
-  } catch {
-    return new URL("http://localhost:3000");
+  const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    vercelDomain && `https://${vercelDomain}`,
+    process.env.BASE_URL,
+  ];
+  for (const candidate of candidates) {
+    if (candidate && URL.canParse(candidate)) return new URL(candidate);
   }
+  return new URL("http://localhost:3000");
 }
 
 export const SITE_URL = resolveSiteUrl();
