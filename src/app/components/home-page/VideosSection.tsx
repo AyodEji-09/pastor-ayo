@@ -2,7 +2,8 @@ import Image from "next/image";
 import bg from "../../../assets/images/video-bg.png";
 // import youtube from "../../../assets/images/youtube.png";
 import { HeaderStyleComponent } from "./HeroSection";
-import { Empty } from "antd";
+// Direct import: from a server component, "antd" would ship the whole library.
+import Empty from "antd/es/empty";
 import { Button } from "@/components/ui/button";
 import { EyeIcon } from "lucide-react";
 

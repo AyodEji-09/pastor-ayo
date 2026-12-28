@@ -3,7 +3,8 @@ import bg from "../../../assets/images/music-bg.jpg";
 import { HeaderStyleComponent } from "./HeroSection";
 import spotify from "@/assets/images/icons/spotify.png";
 import youtube from "@/assets/images/icons/youtube.png";
-import { Empty } from "antd";
+// Direct import: from a server component, "antd" would ship the whole library.
+import Empty from "antd/es/empty";
 
 const MusicSection = () => {
   return (

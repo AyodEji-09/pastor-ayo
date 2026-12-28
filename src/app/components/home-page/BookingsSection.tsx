@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { HeaderStyleComponent } from "./HeroSection";
 
@@ -11,7 +12,9 @@ const BookingsSection = () => {
           minister in words or songs
         </p>
         <div className="mt-8 flex justify-center">
-          <Button>Book Now</Button>
+          <Button asChild>
+            <Link href="/bookings">Book Now</Link>
+          </Button>
         </div>
       </div>
     </section>

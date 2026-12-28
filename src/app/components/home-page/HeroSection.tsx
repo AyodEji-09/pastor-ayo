@@ -1,4 +1,5 @@
-import { Carousel } from "antd";
+// Direct import: from a server component, "antd" would ship the whole library.
+import Carousel from "antd/es/carousel";
 import Image from "next/image";
 import heroOne from "../../../assets/images/marriage2.jpg";
 import heroTwo from "../../../assets/images/music.jpg";

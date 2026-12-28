@@ -13,6 +13,9 @@ import VideosSection from "@/app/components/home-page/VideosSection";
 
 export const metadata: Metadata = pageMetadata({ path: "/home" });
 
+// Latest blog posts are fetched on the server; refresh every 5 minutes.
+export const revalidate = 300;
+
 const Home = () => {
   return (
     <div className="space-y-20 bg-secondary">

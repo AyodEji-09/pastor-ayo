@@ -13,7 +13,8 @@ import { mockBlogPosts } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
 import { PortableTextRenderer } from "@/app/components/ui/PortableTextRenderer";
 import { Badge } from "@/components/ui/badge";
-import { Avatar } from "antd";
+// Direct import: from a server component, "antd" would ship the whole library.
+import Avatar from "antd/es/avatar";
 import { UserOutlined } from "@ant-design/icons";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
