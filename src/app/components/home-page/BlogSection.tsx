@@ -3,13 +3,10 @@ import { Button } from "@/components/ui/button";
 import { HeaderStyleComponent } from "./HeroSection";
 import { FaArrowRight } from "react-icons/fa";
 import { BlogCard } from "../ui/BlogCard";
-import { mockBlogPosts } from "@/lib/data";
 import { getAllPosts } from "@/sanity/queries/blogs";
 
 const BlogSection = async () => {
-  // Use mock data if no posts from Sanity (getAllPosts returns [] on error)
-  const fetchedPosts = await getAllPosts();
-  const posts = fetchedPosts.length > 0 ? fetchedPosts : mockBlogPosts;
+  const posts = await getAllPosts();
 
   return (
     <section className="py-12 flex justify-center items-center">

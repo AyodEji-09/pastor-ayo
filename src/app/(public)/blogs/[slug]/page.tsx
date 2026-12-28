@@ -9,7 +9,6 @@ import {
   getPostBySlug,
   BlogPost as BlogPostType,
 } from "@/sanity/queries/blogs";
-import { mockBlogPosts } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
 import { PortableTextRenderer } from "@/app/components/ui/PortableTextRenderer";
 import { Badge } from "@/components/ui/badge";
@@ -19,24 +18,18 @@ import { UserOutlined } from "@ant-design/icons";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-// This function generates static pages at build time
+// Refresh every 5 minutes so edits in Sanity show up without a redeploy.
+export const revalidate = 300;
+
+// Posts are rendered on first visit, then cached.
 export async function generateStaticParams() {
-  // In a real app, you would fetch all post slugs from your CMS
-  return mockBlogPosts.map((post) => ({
-    slug: post.slug.current,
-  }));
+  return [];
 }
 
 // Shared by generateMetadata and the page; cache() avoids fetching twice.
-const loadPost = cache(async (slug: string): Promise<BlogPostType | null> => {
-  try {
-    const fetchedPost = await getPostBySlug(slug);
-    if (fetchedPost) return fetchedPost;
-  } catch (error) {
-    console.error("Error loading post:", error);
-  }
-  return mockBlogPosts.find((p) => p.slug.current === slug) || null;
-});
+const loadPost = cache(
+  (slug: string): Promise<BlogPostType | null> => getPostBySlug(slug),
+);
 
 export async function generateMetadata({
   params,
@@ -66,8 +59,6 @@ export async function generateMetadata({
       ...(post.author?.name ? { authors: [post.author.name] } : {}),
       ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: post.title }] } : {}),
     },
-    // Bundled placeholder posts (ids "mock-...") must not be indexed.
-    ...(post._id.startsWith("mock-") ? { robots: { index: false, follow: true } } : {}),
   };
 }
 
@@ -159,7 +150,7 @@ export default async function BlogPost({
             <div className="flex items-center gap-2">
               {post.author.image ? (
                 <Image
-                  src={post.author.image.asset.url}
+                  src={urlFor(post.author.image).width(80).height(80).url()}
                   alt={post.author.name}
                   className="w-8 h-8 rounded-full"
                   width={40}

@@ -2,6 +2,7 @@ import { BlockContent } from "@/sanity/queries/blogs";
 import { PortableText } from "@portabletext/react";
 import type { PortableTextComponents } from "@portabletext/react";
 import Image from "next/image";
+import { urlFor } from "@/sanity/client";
 
 type Props = {
   value: BlockContent[] | undefined;
@@ -9,13 +10,21 @@ type Props = {
 
 const components: PortableTextComponents = {
   types: {
-    image: ({ value }) => (
-      <Image
-        src={value.asset?.url}
-        alt={value.alt || ""}
-        className="my-4 rounded-xl"
-      />
-    ),
+    image: ({ value }) => {
+      // Sanity image refs end in "-<width>x<height>-<format>".
+      const size = value.asset?._ref?.match(/-(\d+)x(\d+)-/);
+      if (!size) return null;
+      return (
+        <Image
+          src={urlFor(value.asset).width(1200).fit("max").url()}
+          alt={value.alt || ""}
+          width={Number(size[1])}
+          height={Number(size[2])}
+          sizes="(min-width: 768px) 768px, 100vw"
+          className="my-4 rounded-xl"
+        />
+      );
+    },
   },
   marks: {
     link: ({ value, children }) => (

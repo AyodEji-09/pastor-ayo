@@ -30,8 +30,14 @@ const VideosSection = () => {
           />
         </div>
         <div className="flex justify-center mt-4">
-          <Button>
-            VIEW MORE <EyeIcon />
+          <Button asChild>
+            <a
+              href="https://youtube.com/@GreatFatherGreatHusband"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              VIEW MORE <EyeIcon />
+            </a>
           </Button>
         </div>
       </div>

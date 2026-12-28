@@ -11,7 +11,11 @@ import VideosSection from "@/app/components/home-page/VideosSection";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-export const metadata: Metadata = pageMetadata({ path: "/home" });
+export const metadata: Metadata = pageMetadata({
+  path: "/home",
+  description:
+    "Ayodeji Anifowose is an author, content creator, marriage and life coach, songwriter and Lead Pastor at RCCG, Arise Church, Riverside, California.",
+});
 
 // Latest blog posts are fetched on the server; refresh every 5 minutes.
 export const revalidate = 300;

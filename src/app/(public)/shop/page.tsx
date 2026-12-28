@@ -11,7 +11,12 @@ import Link from "next/link";
 import BundlesCarousel from "@/app/components/BundlesCarousel";
 import { pageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = pageMetadata({ title: "Shop", path: "/shop" });
+export const metadata: Metadata = pageMetadata({
+  title: "Shop",
+  path: "/shop",
+  description:
+    "Books by Ayodeji Anifowose on marriage, fatherhood, parenting and Christian living, plus devotionals and stories for children.",
+});
 
 export const revalidate = 0;
 export const dynamic = "force-dynamic";

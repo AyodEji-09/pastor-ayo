@@ -33,7 +33,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (slug) => ({ url: absoluteUrl(`/checkout/${encodeURIComponent(slug)}`) }),
   );
 
-  // Real posts from Sanity only; the bundled placeholder posts are never listed.
   const posts = await getAllPosts();
   const postPages: MetadataRoute.Sitemap = posts
     .filter((p) => p.slug?.current)

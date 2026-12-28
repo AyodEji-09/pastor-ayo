@@ -14,7 +14,12 @@ import aboutImage from "@/assets/images/aboutpage.jpg";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-export const metadata: Metadata = pageMetadata({ title: "Booking", path: "/bookings" });
+export const metadata: Metadata = pageMetadata({
+  title: "Booking",
+  path: "/bookings",
+  description:
+    "Book a counseling session with Pastor Ayodeji Anifowose, or invite him to minister in words or songs at your event.",
+});
 
 const Bookings = () => {
   return (

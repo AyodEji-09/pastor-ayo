@@ -29,8 +29,22 @@ const MusicSection = () => {
           />
         </div>
         <div className="flex items-center justify-center gap-4 mt-8">
-          <Image src={youtube} alt="" className="" />
-          <Image src={spotify} alt="" className="" />
+          <a
+            href="https://www.youtube.com/@AyodejiAnifowoseMusic"
+            aria-label="Ayodeji Anifowose Music on YouTube"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image src={youtube} alt="" className="" />
+          </a>
+          <a
+            href="https://open.spotify.com/artist/5MlFGqT2jAHgt9Zc95TImb/discography"
+            aria-label="Ayodeji Anifowose on Spotify"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image src={spotify} alt="" className="" />
+          </a>
         </div>
       </div>
     </section>

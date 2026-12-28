@@ -14,7 +14,12 @@ import {
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 
-export const metadata: Metadata = pageMetadata({ title: "About", path: "/about" });
+export const metadata: Metadata = pageMetadata({
+  title: "About",
+  path: "/about",
+  description:
+    "Meet Ayodeji Anifowose: author, certified life and marriage coach, media professional and creator of the Great Father, Great Husband platform.",
+});
 
 const About = () => {
   return (

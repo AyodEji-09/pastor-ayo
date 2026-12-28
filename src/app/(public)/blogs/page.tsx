@@ -3,21 +3,23 @@ import UtilityBanner from "@/app/components/layout/UtilityBanner";
 // import AdPlaceholder from "@/app/components/AdPlaceholder";
 // import BundlesCarousel from "@/app/components/BundlesCarousel";
 import { BlogCard } from "@/app/components/ui/BlogCard";
-import { mockBlogPosts } from "@/lib/data";
 import { pageMetadata } from "@/lib/site";
 import { getAllPosts } from "@/sanity/queries/blogs";
 // import { blogs } from "@/lib/data";
 
-export const metadata: Metadata = pageMetadata({ title: "Blog", path: "/blogs" });
+export const metadata: Metadata = pageMetadata({
+  title: "Blog",
+  path: "/blogs",
+  description:
+    "Articles by Ayodeji Anifowose on fatherhood, marriage, parenting and building a strong Christian family.",
+});
 
 // Rendered on the server so search engines see the posts, refreshed every
 // 5 minutes so new Sanity posts show up without a redeploy.
 export const revalidate = 300;
 
 const Blogs = async () => {
-  // getAllPosts returns [] on error; use the bundled posts in that case.
-  const fetchedPosts = await getAllPosts();
-  const posts = fetchedPosts.length > 0 ? fetchedPosts : mockBlogPosts;
+  const posts = await getAllPosts();
 
   return (
     <div className="space-y-4 mb-20">
@@ -50,9 +52,6 @@ const Blogs = async () => {
               <div className="text-center py-20">
                 <p className="text-xl text-muted-foreground mb-4">
                   No blog posts found.
-                </p>
-                <p className="text-muted-foreground">
-                  Configure your Sanity project to start publishing content.
                 </p>
               </div>
             ) : (

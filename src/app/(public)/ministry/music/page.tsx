@@ -6,6 +6,8 @@ import { Metadata } from "next";
 export const metadata: Metadata = pageMetadata({
   title: "Music Ministry",
   path: "/ministry/music",
+  description:
+    "Listen to gospel music by Ayodeji Anifowose, available on YouTube, Spotify and other digital platforms.",
 });
 export const revalidate = 0;
 export const dynamic = "force-dynamic";
