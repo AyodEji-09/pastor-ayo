@@ -32,7 +32,7 @@ const Footer = () => {
                   <ul className="mt-4">
                     <LinkItem href="/" text="Home" />
                     <LinkItem href="/about" text="About Us" />
-                    <LinkItem href="/contact" text="Contact Us" />
+                    <LinkItem href="/bookings" text="Contact Us" />
                     <LinkItem href="/bookings" text="Bookings" />
                     <LinkItem href="/support" text="Support" />
                     <LinkItem href="/" text="Birthday Celebration" />
@@ -49,7 +49,7 @@ const Footer = () => {
                 </div>
               </article>
               <article>
-                <h4 className="font-semibold text-secondary">Usefull Links</h4>
+                <h4 className="font-semibold text-secondary">Useful Links</h4>
                 <div className="flex w-full">
                   <div className="w-1/5 h-0.5 bg-primary"></div>
                   <div className="w-4/5 h-0.5 bg-secondary"></div>
@@ -85,7 +85,10 @@ const Footer = () => {
           </div>
         </div>
         <div className="container mx-auto text-center text-sm text-gray-500 mt-12">
-          <p>Copyright © 2025 Ayodeji Anifowose. All rights reserved.</p>
+          <p>
+            Copyright © {new Date().getFullYear()} Ayodeji Anifowose. All rights
+            reserved.
+          </p>
         </div>
       </div>
     </footer>
